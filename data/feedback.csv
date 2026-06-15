@@ -1,0 +1,4 @@
+timestamp,renda_mensal,gastos_cartao,gastos_streaming,gastos_contas,renda_extra,vinculo,margem,perfil_previsto,perfil_correto,investimento_recomendado,investimento_correto,feedback_util
+2026-06-14T21:47:56.006443,10000,200,30,4000,20,CLT,5790,moderado,moderado,CDB,,True
+2026-06-14T22:03:34.961945,1000,2900,567,78,89,CLT,-2456,conservador,conservador,Tesouro Selic,,True
+2026-06-14T22:48:20.303907,2000,399,200,30,200,CLT,1571,conservador,conservador,Tesouro Selic,,True

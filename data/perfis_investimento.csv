@@ -1,0 +1,41 @@
+id,nome,idade,renda_mensal,gastos_cartao,gastos_streaming,gastos_contas,renda_extra,vinculo_trabalhista,margem_disponivel,perfil_risco,investimento_recomendado,tipo_investimento,liquidez,prazo_meses,rentabilidade_anual,instituicao_exemplo
+1,Ana Lima,28,4500,1200,80,350,0,CLT,2870,conservador,Tesouro Selic,Renda Fixa,Diária,12,11.5,Tesouro Direto
+2,Carlos Souza,35,8000,2500,150,600,1000,CLT,5750,moderado,CDB 12 meses,Renda Fixa,No vencimento,12,12.0,Nubank / XP
+3,Mariana Costa,42,15000,4000,200,900,2000,CLT,11900,arrojado,Fundos Multimercado,Renda Variável,D+30,24,15.0,XP / BTG
+4,Pedro Alves,25,2800,800,50,250,0,PJ,1700,conservador,LCI/LCA,Renda Fixa,No vencimento,6,11.0,Banco Inter / C6
+5,Fernanda Ramos,31,6000,1800,120,480,500,CLT,4100,moderado,Fundos DI,Renda Fixa,D+1,18,11.8,Itaú / Bradesco
+6,Rafael Mendes,45,20000,6000,300,1200,3000,PJ,15500,arrojado,Ações e FIIs,Renda Variável,D+2,36,18.0,B3 / Clear / Rico
+7,Juliana Ferreira,29,3500,900,80,280,200,CLT,2440,conservador,Poupança Plus,Renda Fixa,Diária,12,7.0,Qualquer banco
+8,Bruno Castro,38,11000,3000,180,750,1500,PJ,8570,moderado,Debêntures Incentivadas,Renda Fixa,No vencimento,24,12.5,XP / BTG
+9,Larissa Martins,26,5200,1400,100,400,0,CLT,3300,moderado,Tesouro IPCA+,Renda Fixa,No vencimento,60,10.5,Tesouro Direto
+10,Eduardo Lima,50,25000,7000,250,1500,5000,PJ,21250,arrojado,ETFs e BDRs,Renda Variável,D+2,36,20.0,B3 / XP / Clear
+11,Amanda Santos,33,7500,2000,130,550,800,CLT,4620,moderado,LCI 18 meses,Renda Fixa,No vencimento,18,11.5,BTG / Banco Inter
+12,Thiago Oliveira,27,4000,1100,90,320,300,CLT,2790,conservador,CDB Liquidez Diária,Renda Fixa,Diária,6,10.8,Nubank / PicPay
+13,Patrícia Nunes,41,13000,3500,200,850,2000,CLT,10450,arrojado,Fundo Imobiliário (FII),Renda Variável,D+2,24,14.0,Rico / BTG
+14,Gustavo Pereira,36,9000,2800,160,680,1200,PJ,4160,moderado,CDB Pós-fixado,Renda Fixa,No vencimento,12,12.0,Inter / BTG
+15,Camila Rodrigues,24,3200,900,60,260,0,CLT,1980,conservador,Tesouro Selic,Renda Fixa,Diária,12,11.5,Tesouro Direto
+16,Felipe Torres,48,18000,5000,220,1100,4000,PJ,15680,arrojado,Carteira Diversificada,Renda Variável,Misto,36,16.0,XP / B3
+17,Bianca Almeida,30,6500,1700,110,490,600,CLT,3600,moderado,Fundos DI,Renda Fixa,D+1,12,11.8,Itaú / Caixa
+18,Diego Carvalho,22,2500,600,40,200,0,CLT,1660,conservador,Tesouro Selic,Renda Fixa,Diária,6,11.5,Tesouro Direto
+19,Isabela Moura,37,10000,2900,170,720,1800,CLT,4410,moderado,Tesouro IPCA+ 2030,Renda Fixa,No vencimento,60,10.5,Tesouro Direto
+20,Lucas Barbosa,44,16000,4500,250,980,3500,PJ,6770,arrojado,FII + Ações Growth,Renda Variável,D+2,24,17.0,Rico / XP
+21,Renata Gomes,32,5800,1600,100,430,400,CLT,3270,moderado,LCA Agro,Renda Fixa,No vencimento,18,11.2,Banco do Brasil / Sicredi
+22,Alexandre Dias,53,30000,8000,300,1800,8000,PJ,28000,arrojado,Stocks + Crypto 10%,Renda Variável,Misto,48,22.0,XP / Binance (10% max)
+23,Tatiana Freitas,28,4200,1100,70,330,150,CLT,2550,conservador,LCI 6 meses,Renda Fixa,No vencimento,6,10.8,Banco Inter / Nubank
+24,Marcos Lima,39,12000,3200,190,800,2500,PJ,10310,arrojado,Multimercado Macro,Renda Variável,D+30,36,14.5,Kinea / XP
+25,Vanessa Ribeiro,26,4800,1300,85,370,300,CLT,2745,moderado,CDB 12m + Selic,Renda Fixa,Misto,12,11.7,Nubank / Tesouro
+26,Rodrigo Melo,34,7000,2100,140,520,900,CLT,3340,moderado,Debêntures IPCA,Renda Fixa,No vencimento,24,12.0,XP / BTG
+27,Aline Correia,29,5500,1500,95,420,200,PJ,3285,moderado,Tesouro IPCA+,Renda Fixa,No vencimento,36,10.5,Tesouro Direto
+28,Henrique Vieira,46,22000,6500,270,1400,6000,PJ,19830,arrojado,Portfolio VGV,Renda Variável,Misto,60,19.0,XP / BTG / B3
+29,Natália Pinto,31,5000,1400,90,380,350,CLT,2780,conservador,CDB Diário,Renda Fixa,Diária,12,10.8,Inter / C6
+30,Vitor Azevedo,23,3000,750,55,240,0,CLT,1955,conservador,Tesouro Selic,Renda Fixa,Diária,6,11.5,Tesouro Direto
+31,Sandra Luz,27,3800,950,70,290,0,CLT,2490,conservador,Tesouro Selic,Renda Fixa,Diária,12,11.5,Tesouro Direto
+32,Mauricio Faro,40,14000,3800,210,900,2500,PJ,11090,arrojado,Ações + ETFs,Renda Variável,D+2,36,19.0,XP / Clear
+33,Priscila Lins,34,7200,2200,130,540,600,CLT,4930,moderado,CDB / Tesouro IPCA+,Renda Fixa,Misto,18,11.8,Nubank / Tesouro
+34,Otávio Cruz,29,4100,1100,80,310,200,CLT,2810,conservador,LCI/LCA,Renda Fixa,No vencimento,6,10.8,Inter / C6
+35,Leticia Fonseca,38,9500,2700,165,700,1500,CLT,7430,moderado,Fundos DI,Renda Fixa,D+1,24,11.8,Itaú / XP
+36,Nicolás Borges,46,19000,5500,260,1300,5000,PJ,16940,arrojado,FII + Multimercado,Renda Variável,Misto,48,17.0,BTG / XP
+37,Célia Machado,31,5300,1400,95,400,300,CLT,3705,moderado,Tesouro IPCA+,Renda Fixa,No vencimento,36,10.5,Tesouro Direto
+38,Davi Lopes,24,2600,650,45,205,0,CLT,1700,conservador,Tesouro Selic,Renda Fixa,Diária,6,11.5,Tesouro Direto
+39,Beatriz Cunha,43,17000,4800,240,1100,3500,PJ,14360,arrojado,Ações + BDRs,Renda Variável,D+2,60,20.0,XP / Clear
+40,Samuel Freire,36,8500,2400,155,640,1200,CLT,6505,moderado,CDB 12 meses,Renda Fixa,No vencimento,12,12.0,BTG / Inter

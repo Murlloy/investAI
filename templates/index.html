@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>InvestAI — Consultor de Investimentos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+/* ── TOKENS ── */
+:root{
+  --bg-base:#0b0f1a;--bg-surf:#111827;--bg-card:#1a2235;--bg-input:#1e2d40;--bg-hover:#243047;
+  --bd:#ffffff12;--bd2:#ffffff20;--bda:rgba(52,211,153,.35);
+  --tp:#f0f4ff;--ts:#8fa3c0;--tm:#4e6178;
+  --gr:#34d399;--gr2:#10b981;
+  --nb:#1e3a5f;--nt:#60b8ff;--mb:#1b3a2a;--mt:#34d399;--ab:#2a1b0a;--at:#fb923c;
+  --sh:0 4px 24px rgba(0,0,0,.45);--sh2:0 2px 8px rgba(0,0,0,.3);
+}
+[data-theme="light"]{
+  --bg-base:#f0f4f8;--bg-surf:#fff;--bg-card:#f8fafc;--bg-input:#edf2f7;--bg-hover:#e2e8f0;
+  --bd:rgba(0,0,0,.07);--bd2:rgba(0,0,0,.13);
+  --tp:#0d1f33;--ts:#4a6080;--tm:#94a3b8;
+  --nb:#dbeafe;--nt:#1d4ed8;--mb:#d1fae5;--mt:#065f46;--ab:#fef3c7;--at:#92400e;
+  --sh:0 4px 24px rgba(0,0,0,.10);--sh2:0 2px 8px rgba(0,0,0,.07);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;overflow:hidden;}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg-base);color:var(--tp);display:flex;flex-direction:column;}
+
+/* ── HEADER ── */
+header{display:flex;align-items:center;justify-content:space-between;padding:0 24px;height:60px;background:var(--bg-surf);border-bottom:1px solid var(--bd);flex-shrink:0;z-index:10;}
+.hbrand{display:flex;align-items:center;gap:12px;}
+.logo{width:34px;height:34px;background:linear-gradient(135deg,#0f2744,#34d399);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:17px;}
+.bname{font-size:16px;font-weight:700;letter-spacing:-.3px;}
+.btag{font-size:10px;color:var(--gr);letter-spacing:.8px;text-transform:uppercase;font-weight:500;}
+.hactions{display:flex;align-items:center;gap:8px;}
+.hbtn{width:34px;height:34px;border-radius:7px;background:transparent;border:1px solid var(--bd);color:var(--ts);cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;transition:background .15s,color .15s;}
+.hbtn:hover{background:var(--bg-hover);color:var(--tp);}
+.spill{display:flex;align-items:center;gap:5px;padding:4px 11px;background:var(--bg-card);border:1px solid var(--bd);border-radius:20px;font-size:11px;color:var(--ts);}
+.sdot{width:6px;height:6px;border-radius:50%;background:var(--gr);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+/* ── LAYOUT ── */
+.app-body{display:flex;flex:1;overflow:hidden;}
+
+/* ── SIDEBAR ── */
+.sidebar{width:260px;flex-shrink:0;background:var(--bg-surf);border-right:1px solid var(--bd);display:flex;flex-direction:column;overflow-y:auto;padding:18px 14px;gap:14px;}
+.sidebar::-webkit-scrollbar{width:3px;}
+.sidebar::-webkit-scrollbar-thumb{background:var(--bd);border-radius:3px;}
+.stit{font-size:9px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--tm);padding:0 2px;margin-bottom:2px;}
+.scard{background:var(--bg-card);border:1px solid var(--bd);border-radius:11px;padding:13px 14px;}
+.srow{display:flex;justify-content:space-between;align-items:center;font-size:12px;padding:3px 0;}
+.srl{color:var(--tm)}.srv{color:var(--tp);font-weight:500;}
+.srv.g{color:var(--gr);}
+.badge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:600;margin-top:6px;}
+.bc{background:var(--nb);color:var(--nt);}
+.bm{background:var(--mb);color:var(--mt);}
+.ba{background:var(--ab);color:var(--at);}
+.pbar-wrap{margin-top:8px;}
+.pbar-lbl{display:flex;justify-content:space-between;font-size:10px;color:var(--tm);margin-bottom:3px;}
+.pbar-track{height:3px;background:var(--bd);border-radius:3px;overflow:hidden;}
+.pbar-fill{height:100%;border-radius:3px;background:var(--gr);transition:width .4s ease;}
+.mstat{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--bd);font-size:11px;}
+.mstat:last-child{border-bottom:none;}
+.msl{color:var(--tm)}.msv{color:var(--gr);font-weight:600;font-family:'JetBrains Mono',monospace;}
+.rbtn{width:100%;padding:7px 0;background:transparent;border:1px solid var(--bd2);border-radius:7px;color:var(--ts);font-size:11px;font-family:'Inter',sans-serif;cursor:pointer;transition:background .15s,color .15s;}
+.rbtn:hover{background:var(--bg-hover);color:var(--tp);}
+
+/* ── CHAT AREA ── */
+.chat-area{flex:1;display:flex;flex-direction:column;overflow:hidden;position:relative;}
+
+/* ── RESIZABLE HANDLE ── */
+.resize-handle{
+  position:absolute;bottom:0;right:0;width:16px;height:16px;
+  cursor:nwse-resize;z-index:20;opacity:.4;
+  background:linear-gradient(135deg,transparent 50%,var(--gr) 50%);
+  border-radius:0 0 0 0;
+}
+.resize-handle:hover{opacity:.9;}
+
+/* ── MESSAGES ── */
+.messages{flex:1;overflow-y:auto;padding:28px 36px;display:flex;flex-direction:column;gap:18px;scroll-behavior:smooth;}
+.messages::-webkit-scrollbar{width:4px;}
+.messages::-webkit-scrollbar-thumb{background:var(--bd);border-radius:4px;}
+
+/* ── BUBBLES ── */
+.msg{display:flex;gap:10px;max-width:820px;}
+.msg.ai{align-self:flex-start;}
+.msg.user{align-self:flex-end;flex-direction:row-reverse;}
+.av{width:32px;height:32px;border-radius:9px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:15px;}
+.av.ai-av{background:linear-gradient(135deg,#0f2744,#34d399);}
+.av.u-av{background:var(--bg-card);border:1px solid var(--bd2);font-size:13px;color:var(--ts);}
+.bbl{padding:11px 15px;border-radius:15px;font-size:13.5px;line-height:1.65;box-shadow:var(--sh2);max-width:640px;}
+.msg.ai .bbl{background:var(--bg-surf);border:1px solid var(--bd);border-top-left-radius:3px;color:var(--tp);}
+.msg.user .bbl{background:#1e3a5f;border:1px solid rgba(30,90,160,.4);border-top-right-radius:3px;color:#f0f4ff;}
+[data-theme="light"] .msg.user .bbl{background:#1e3a5f;color:#f0f4ff;}
+.bbl strong{color:var(--gr);font-weight:600;}
+.bbl em{color:var(--ts);font-style:normal;font-size:12px;}
+
+/* ── TYPING ── */
+.tdots{display:flex;gap:5px;align-items:center;padding:12px 15px;}
+.tdots span{width:7px;height:7px;background:var(--gr);border-radius:50%;animation:db 1.2s infinite;}
+.tdots span:nth-child(2){animation-delay:.2s;}.tdots span:nth-child(3){animation-delay:.4s;}
+@keyframes db{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-6px);opacity:1}}
+
+/* ── QUICK REPLIES ── */
+.qrs{display:flex;flex-wrap:wrap;gap:7px;padding:0 0 2px 42px;}
+.qr{padding:6px 13px;background:transparent;border:1px solid var(--bd2);border-radius:20px;color:var(--ts);font-size:12.5px;font-family:'Inter',sans-serif;cursor:pointer;transition:all .15s;}
+.qr:hover{background:var(--bg-hover);color:var(--tp);border-color:var(--gr);}
+
+/* ── RESULT CARDS ── */
+.rcard{background:var(--bg-card);border:1px solid var(--bda);border-radius:15px;margin-top:6px;box-shadow:var(--sh);}
+.rhead{background:linear-gradient(90deg,#0d3158,#0f2744);border-radius:11px 11px 0 0;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;}
+.rhead h3{font-size:13px;font-weight:600;color:#e0f2fe;letter-spacing:.2px;}
+.rbody{padding:18px;display:flex;flex-direction:column;gap:12px;}
+.rrow{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;font-size:12.5px;}
+.rrl{color:var(--tm);font-weight:500;white-space:nowrap;padding-top:1px;}
+.rrv{color:var(--tp);font-weight:500;text-align:right;max-width:300px;}
+.rrv.g{color:var(--gr);}
+.rrv.mono{font-family:'JetBrains Mono',monospace;font-size:11.5px;}
+.rdiv{height:1px;background:var(--bd);}
+.rdesc{font-size:12.5px;color:var(--ts);line-height:1.6;padding:11px 14px;background:var(--bg-surf);border-radius:8px;border-left:3px solid var(--gr2);}
+
+/* ── ALERTA CARD ── */
+.alert-card{border-radius:12px;padding:14px 16px;margin-top:6px;font-size:13px;line-height:1.6;}
+.alert-card.critico{background:rgba(220,38,38,.12);border:1px solid rgba(220,38,38,.35);}
+.alert-card.atencao{background:rgba(234,179,8,.10);border:1px solid rgba(234,179,8,.30);}
+.alert-card.ok{background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.25);}
+.alert-card ul{margin-top:8px;padding-left:18px;display:flex;flex-direction:column;gap:5px;}
+.alert-card li{color:var(--ts);font-size:12px;}
+
+/* ── CORTE CARD ── */
+.corte-card{background:var(--bg-card);border:1px solid var(--bd);border-radius:12px;overflow:hidden;margin-top:6px;}
+.corte-head{padding:10px 14px;font-size:12px;font-weight:600;border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;}
+.corte-head.alta{color:#f87171;background:rgba(220,38,38,.08);}
+.corte-head.media{color:#fbbf24;background:rgba(234,179,8,.08);}
+.corte-head.baixa{color:var(--ts);background:transparent;}
+.corte-body{padding:12px 14px;display:flex;flex-direction:column;gap:6px;font-size:12px;}
+.corte-row{display:flex;justify-content:space-between;color:var(--ts);}
+.corte-row span:last-child{color:var(--tp);font-weight:500;}
+.corte-dica{font-size:11.5px;color:var(--ts);padding:8px 10px;background:var(--bg-surf);border-radius:6px;margin-top:4px;border-left:2px solid var(--gr2);}
+
+/* ── PRODUTO CARD ── */
+.prod-card{background:var(--bg-card);border:1px solid var(--bd);border-radius:12px;margin-top:6px;}
+.prod-head{padding:11px 15px;font-size:13px;font-weight:600;border-radius:11px 11px 0 0;background:linear-gradient(90deg,#0d3158,#0f2744);color:#e0f2fe;display:flex;align-items:center;justify-content:space-between;}
+.prod-badge{font-size:10px;padding:2px 8px;border-radius:10px;background:rgba(52,211,153,.2);color:var(--gr);font-weight:500;}
+.prod-body{padding:14px 15px;display:flex;flex-direction:column;gap:9px;}
+.prod-row{display:flex;justify-content:space-between;font-size:12px;}
+.prl{color:var(--tm)}.prv{color:var(--tp);font-weight:500;text-align:right;max-width:260px;}
+.prv.g{color:var(--gr);}
+.exemplos{margin-top:6px;display:flex;flex-direction:column;gap:5px;}
+.exemplos-tit{font-size:11px;font-weight:600;color:var(--tm);text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px;}
+.ex-item{font-size:11.5px;color:var(--ts);padding:7px 10px;background:var(--bg-surf);border-radius:6px;border-left:2px solid var(--gr);}
+.tags-row{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px;}
+.tag{font-size:10.5px;padding:2px 8px;border-radius:10px;background:rgba(52,211,153,.1);color:var(--gr);border:1px solid rgba(52,211,153,.2);}
+.tag.neg{background:rgba(251,146,60,.08);color:#fb923c;border-color:rgba(251,146,60,.2);}
+
+/* ── CARTEIRA CHART ── */
+.carteira-wrap{display:flex;flex-direction:column;gap:8px;margin-top:6px;}
+.carteira-item{display:flex;align-items:center;gap:8px;font-size:12px;}
+.carteira-label{width:160px;color:var(--ts);flex-shrink:0;}
+.carteira-track{flex:1;height:6px;background:var(--bd);border-radius:4px;overflow:hidden;}
+.carteira-fill{height:100%;border-radius:4px;transition:width .5s ease;}
+.carteira-pct{width:32px;text-align:right;color:var(--tp);font-weight:600;font-size:11px;font-family:'JetBrains Mono',monospace;}
+.c-colors{--c0:#34d399;--c1:#60b8ff;--c2:#fb923c;}
+
+/* ── ECONOMIA BOX ── */
+.eco-box{background:rgba(52,211,153,.07);border:1px solid rgba(52,211,153,.2);border-radius:10px;padding:12px 14px;margin-top:6px;}
+.eco-box p{font-size:12px;color:var(--ts);padding:3px 0;}
+.eco-box p:first-child{font-size:13px;font-weight:600;color:var(--gr);margin-bottom:4px;}
+
+/* ── FEEDBACK ── */
+.fb-card{background:var(--bg-card);border:1px solid var(--bd);border-radius:11px;padding:14px 16px;margin-top:6px;}
+.fb-card p{font-size:12.5px;color:var(--ts);margin-bottom:10px;}
+.fb-row{display:flex;gap:7px;flex-wrap:wrap;}
+.fb{padding:6px 13px;border-radius:8px;border:1px solid var(--bd2);background:transparent;color:var(--ts);font-size:12px;font-family:'Inter',sans-serif;cursor:pointer;transition:all .15s;}
+.fb:hover{background:var(--bg-hover);color:var(--tp);}
+.fb.ok{background:rgba(52,211,153,.15);border-color:var(--gr2);color:var(--gr);}
+.fb.no{background:rgba(251,146,60,.12);border-color:rgba(251,146,60,.4);color:#fb923c;}
+
+/* ── INPUT ── */
+.inp-area{border-top:1px solid var(--bd);background:var(--bg-surf);padding:14px 36px 18px;}
+.inp-row{display:flex;gap:9px;align-items:flex-end;}
+.ci{flex:1;min-height:42px;max-height:110px;resize:none;background:var(--bg-input);border:1px solid var(--bd2);border-radius:10px;color:var(--tp);font-family:'Inter',sans-serif;font-size:13.5px;padding:11px 15px;outline:none;transition:border .15s;line-height:1.5;}
+.ci:focus{border-color:var(--gr2);}.ci::placeholder{color:var(--tm);}.ci:disabled{opacity:.5;cursor:not-allowed;}
+.sb{width:42px;height:42px;border-radius:9px;background:var(--gr2);border:none;color:#fff;font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .15s,transform .1s;}
+.sb:hover{background:var(--gr);}.sb:active{transform:scale(.95);}.sb:disabled{opacity:.4;cursor:default;}
+.inp-hint{margin-top:7px;font-size:10.5px;color:var(--tm);text-align:center;}
+.kd{font-family:monospace;padding:1px 5px;border:1px solid var(--bd2);border-radius:3px;font-size:10px;}
+
+/* ── INTRO ── */
+.intro{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 32px 20px;text-align:center;gap:8px;}
+.intro-ico{width:52px;height:52px;background:linear-gradient(135deg,#0f2744,#0d3158,#34d399);border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:6px;}
+.intro h2{font-size:21px;font-weight:700;letter-spacing:-.3px;}
+.intro p{font-size:13px;color:var(--ts);max-width:380px;line-height:1.65;}
+
+@media(max-width:768px){.sidebar{display:none;}.messages{padding:16px 14px;}.inp-area{padding:11px 14px 15px;}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hbrand">
+    <div class="logo">💹</div>
+    <div>
+      <div class="bname">InvestAI</div>
+      <div class="btag">Consultor de Investimentos</div>
+    </div>
+  </div>
+  <div class="hactions">
+    <div class="spill"><div class="sdot"></div><span id="status-text">Carregando…</span></div>
+    <button class="hbtn" onclick="toggleTheme()" title="Tema">🌗</button>
+    <button class="hbtn" onclick="showInfo()" title="Info">ℹ</button>
+  </div>
+</header>
+
+<div class="app-body">
+  <aside class="sidebar">
+    <div>
+      <div class="stit">Seu Perfil</div>
+      <div class="scard" id="scard">
+        <div style="font-size:12px;color:var(--tm);text-align:center;padding:6px 0;">Inicie a conversa para gerar o perfil</div>
+      </div>
+    </div>
+    <div>
+      <div class="stit">Modelo de IA</div>
+      <div class="scard">
+        <div class="mstat"><span class="msl">Algoritmo</span><span class="msv">GBM</span></div>
+        <div class="mstat"><span class="msl">Acurácia</span><span class="msv" id="macc">—</span></div>
+        <div class="mstat"><span class="msl">Feedbacks</span><span class="msv" id="mfb">—</span></div>
+        <div class="mstat"><span class="msl">Dataset</span><span class="msv">40 perfis</span></div>
+      </div>
+    </div>
+    <div>
+      <button class="rbtn" onclick="reiniciarChat()">↺ Nova Consulta</button>
+    </div>
+    <div>
+      <div class="stit">Perfis de Risco</div>
+      <div class="scard" style="display:flex;flex-direction:column;gap:7px;">
+        <div style="display:flex;align-items:center;gap:7px;font-size:11.5px;"><span style="width:7px;height:7px;border-radius:50%;background:var(--nt);flex-shrink:0;"></span><span style="color:var(--ts);">Conservador — Renda Fixa</span></div>
+        <div style="display:flex;align-items:center;gap:7px;font-size:11.5px;"><span style="width:7px;height:7px;border-radius:50%;background:var(--gr);flex-shrink:0;"></span><span style="color:var(--ts);">Moderado — RF + Fundos</span></div>
+        <div style="display:flex;align-items:center;gap:7px;font-size:11.5px;"><span style="width:7px;height:7px;border-radius:50%;background:#fb923c;flex-shrink:0;"></span><span style="color:var(--ts);">Arrojado — Renda Variável</span></div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="chat-area" id="chat-area">
+    <div class="messages" id="messages">
+      <div class="intro" id="intro-banner">
+        <div class="intro-ico">💹</div>
+        <h2>Olá, sou o InvestAI</h2>
+        <p>Seu consultor virtual de investimentos. Vou analisar sua situação financeira e recomendar o investimento ideal para você.</p>
+      </div>
+    </div>
+    <div class="inp-area">
+      <div class="inp-row">
+        <textarea class="ci" id="ci" rows="1" placeholder="Digite sua resposta…" onkeydown="hk(event)" oninput="ar(this)" disabled></textarea>
+        <button class="sb" id="sb" onclick="enviar()" disabled>➤</button>
+      </div>
+      <div class="inp-hint">Pressione <kbd class="kd">Enter</kbd> para enviar · <kbd class="kd">Shift+Enter</kbd> nova linha</div>
+    </div>
+    <div class="resize-handle" id="resize-handle" title="Arrastar para redimensionar"></div>
+  </div>
+</div>
+
+<script>
+// ── ESTADO ──────────────────────────────────────────────────────────────────
+const ETAPAS = ['nome','idade','renda_mensal','gastos_cartao','gastos_streaming','gastos_contas','renda_extra','vinculo','confirmacao'];
+
+let st = { e:0, d:{}, res:null, fb:false };
+
+const PERGS = {
+  nome:{
+    txt:'Olá! 👋 Para começar sua análise financeira personalizada, qual é o seu <strong>nome</strong>?',
+    val:v=>v.trim().length>=2,
+    err:'Por favor informe seu nome (mínimo 2 caracteres).'
+  },
+  idade:{
+    txt:n=>`Prazer, <strong>${n}</strong>! Qual é a sua <strong>idade</strong>?`,
+    val:v=>!isNaN(v)&&+v>=18&&+v<=80,
+    err:'Informe uma idade válida entre 18 e 80 anos.'
+  },
+  renda_mensal:{
+    txt:'Qual é sua <strong>renda mensal líquida</strong> (o que cai na conta)? <em>Ex: 5000</em>',
+    val:v=>!isNaN(pm(v))&&pm(v)>=500,
+    err:'Informe uma renda válida (mínimo R$ 500).'
+  },
+  gastos_cartao:{
+    txt:'Quanto você gasta mensalmente no <strong>cartão de crédito</strong>? <em>Ex: 1200</em>',
+    val:v=>!isNaN(pm(v))&&pm(v)>=0,
+    err:'Informe um valor válido (pode ser 0).'
+  },
+  gastos_streaming:{
+    txt:'Total gasto com <strong>streaming e assinaturas</strong> por mês? <em>Netflix, Spotify, etc. Ex: 100</em>',
+    val:v=>!isNaN(pm(v))&&pm(v)>=0,
+    err:'Informe um valor válido (pode ser 0).',
+    qr:['Não tenho','50','100','200']
+  },
+  gastos_contas:{
+    txt:'Total de <strong>contas fixas</strong> mensais? <em>Luz, água, internet, aluguel. Ex: 800</em>',
+    val:v=>!isNaN(pm(v))&&pm(v)>=0,
+    err:'Informe um valor válido.'
+  },
+  renda_extra:{
+    txt:'Você tem alguma <strong>renda extra</strong> mensal? <em>Freelances, aluguéis. Se não tiver, escreva 0.</em>',
+    val:v=>!isNaN(pm(v))&&pm(v)>=0,
+    err:'Informe um valor (pode ser 0).',
+    qr:['0','Não tenho']
+  },
+  vinculo:{
+    txt:'Qual é o seu <strong>vínculo trabalhista</strong> atual?',
+    val:v=>v.toLowerCase().includes('clt')||v.toLowerCase().includes('pj'),
+    err:'Escolha CLT ou PJ.',
+    qr:['CLT — Carteira assinada','PJ — Pessoa Jurídica']
+  },
+  confirmacao:{
+    txt:d=>`Perfeito, <strong>${st.d.nome}</strong>! Confirme o resumo antes de analisar:\n\n📊 Renda mensal: <strong>R$ ${f(st.d.renda_mensal)}</strong>\n💳 Cartão: <strong>R$ ${f(st.d.gastos_cartao)}</strong>\n📺 Streaming: <strong>R$ ${f(st.d.gastos_streaming)}</strong>\n🏠 Contas fixas: <strong>R$ ${f(st.d.gastos_contas)}</strong>\n💰 Renda extra: <strong>R$ ${f(st.d.renda_extra)}</strong>\n🏢 Vínculo: <strong>${d.vinculo}</strong>\n\nPosso prosseguir com a análise?`,
+    val:v=>['sim','s','yes','ok','confirmar','continuar','sim, analisar!'].includes(v.toLowerCase().trim())||v.toLowerCase().includes('sim'),
+    err:'Digite "sim" para confirmar ou "recomeçar" para corrigir.',
+    qr:['Sim, analisar!','Recomeçar']
+  }
+};
+
+// ── UTILS ────────────────────────────────────────────────────────────────────
+function pm(v){ return parseFloat(String(v).replace(/[R$.\s]/g,'').replace(',','.')) || 0; }
+function f(v){ return Number(v||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+function scrollDown(){ const m=document.getElementById('messages'); setTimeout(()=>m.scrollTop=m.scrollHeight,50); }
+function rmBanner(){ document.getElementById('intro-banner')?.remove(); }
+
+// ── MENSAGENS UI ─────────────────────────────────────────────────────────────
+function aiMsg(html){
+  rmBanner();
+  const m=document.getElementById('messages');
+  const w=document.createElement('div'); w.className='msg ai';
+  w.innerHTML=`<div class="av ai-av">💹</div><div class="bbl">${html.replace(/\n/g,'<br>')}</div>`;
+  m.appendChild(w); scrollDown(); return w;
+}
+function userMsg(txt){
+  const m=document.getElementById('messages');
+  const w=document.createElement('div'); w.className='msg user';
+  w.innerHTML=`<div class="av u-av">👤</div><div class="bbl">${txt}</div>`;
+  m.appendChild(w); scrollDown();
+}
+function typingAdd(){
+  const m=document.getElementById('messages');
+  const w=document.createElement('div'); w.className='msg ai'; w.id='typing-el';
+  w.innerHTML=`<div class="av ai-av">💹</div><div class="bbl" style="padding:0"><div class="tdots"><span></span><span></span><span></span></div></div>`;
+  m.appendChild(w); scrollDown(); return w;
+}
+function typingWait(ms=900){
+  return new Promise(r=>{ const t=typingAdd(); setTimeout(()=>{t.remove();r();},ms); });
+}
+function addQuickReplies(ops){
+  const m=document.getElementById('messages');
+  const d=document.createElement('div'); d.className='qrs';
+  ops.forEach(o=>{
+    const b=document.createElement('button'); b.className='qr'; b.textContent=o;
+    b.onclick=()=>{ d.remove(); userMsg(o); proc(o); };
+    d.appendChild(b);
+  });
+  m.appendChild(d); scrollDown();
+}
+
+// ── FLUXO ────────────────────────────────────────────────────────────────────
+function fazerPergunta(idx){
+  const e=ETAPAS[idx]; if(!e||!PERGS[e]) return;
+  const p=PERGS[e];
+  const txt=typeof p.txt==='function'? p.txt(st.d.nome||'você', st.d) : p.txt;
+  aiMsg(txt);
+  if(p.qr) setTimeout(()=>addQuickReplies(p.qr), 250);
+}
+
+async function proc(val){
+  const etapa=ETAPAS[st.e];
+
+  if(st.fb){
+    if(val.toLowerCase().includes('reiniciar')||val.toLowerCase().includes('nova')) reiniciarChat();
+    return;
+  }
+  if(!etapa) return;
+
+  const p=PERGS[etapa];
+  let v=val.trim();
+
+  // Normalizações
+  if(etapa==='vinculo') v = v.toLowerCase().includes('pj')? 'PJ':'CLT';
+  if((etapa==='gastos_streaming'||etapa==='renda_extra') && v.toLowerCase()==='não tenho') v='0';
+  if(etapa==='confirmacao' && v.toLowerCase().includes('recomeçar')){ reiniciarChat(); return; }
+
+  if(!p.val(v)){
+    aiMsg(`⚠️ ${p.err} Tente novamente.`);
+    return;
+  }
+
+  // Salvar dado
+  if(etapa !== 'confirmacao'){
+    const numerico=['renda_mensal','gastos_cartao','gastos_streaming','gastos_contas','renda_extra'];
+    st.d[etapa] = numerico.includes(etapa)? pm(v) : v;
+  }
+
+  st.e++;
+
+  if(etapa==='confirmacao'){
+    await analisar();
+  } else {
+    await typingWait(800);
+    fazerPergunta(st.e);
+  }
+}
+
+// ── ANÁLISE ──────────────────────────────────────────────────────────────────
+async function analisar(){
+  console.log('Dados para análise:', st.d);
+  aiMsg('🔍 Analisando seu perfil financeiro com Machine Learning…');
+  const t=typingAdd();
+  try {
+    const r=await fetch('/api/recomendar',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({
+        renda_mensal:     st.d.renda_mensal     || 0,
+        gastos_cartao:    st.d.gastos_cartao    || 0,
+        gastos_streaming: st.d.gastos_streaming || 0,
+        gastos_contas:    st.d.gastos_contas    || 0,
+        renda_extra:      st.d.renda_extra      || 0,
+        vinculo:          st.d.vinculo          || 'CLT',
+      })
+    });
+    const d=await r.json();
+    t.remove();
+    if(!d.ok) throw new Error(d.erro||'Erro desconhecido');
+    st.res=d.resultado;
+    mostrarResultado(d.resultado);
+  } catch(e){
+    t.remove();
+    aiMsg(`❌ Erro ao analisar: ${e.message}`);
+  }
+}
+
+// ── RESULTADO PRINCIPAL ───────────────────────────────────────────────────────
+function mostrarResultado(res){
+  // Atalhos seguros
+  const analise   = res.analise       || {};
+  const rec       = res.recomendacao  || {};
+  const principal = rec.principal     || {};
+  const carteira  = rec.carteira      || {};
+  const perfil    = res.perfil        || 'moderado';
+  const pClass    = {conservador:'bc',moderado:'bm',arrojado:'ba'}[perfil]||'bm';
+
+  // 1. Cabeçalho
+  aiMsg(`✅ Análise concluída! Seu perfil é <strong>${perfil.toUpperCase()}</strong> com <strong>${res.confianca||'—'}% de confiança</strong> do modelo. Confira os detalhes abaixo:`);
+
+  // 2. Alertas de situação financeira
+  const alertas=analise.alertas||[];
+  if(alertas.length){
+    const alertClass = analise.critico? 'critico' : (analise.ratio>60? 'atencao':'ok');
+    const alertDiv=document.createElement('div');
+    alertDiv.className=`alert-card ${alertClass}`;
+    alertDiv.innerHTML=`<strong>📊 Situação Financeira</strong><ul>${alertas.map(a=>`<li>${a}</li>`).join('')}</ul>`;
+    document.getElementById('messages').appendChild(alertDiv);
+  }
+
+  // 3. Breakdown de gastos
+  const bk=analise.breakdown||{};
+  const gdCard=document.createElement('div');
+  gdCard.className='rcard';
+  gdCard.innerHTML=`
+    <div class="rhead"><h3>💸 Onde vai o seu dinheiro</h3><span class="badge ${pClass}">${perfil}</span></div>
+    <div class="rbody">
+      <div class="rrow"><span class="rrl">Renda Total</span><span class="rrv g">R$ ${f(analise.renda_total)}/mês</span></div>
+      <div class="rrow"><span class="rrl">Gastos Totais</span><span class="rrv">R$ ${f(analise.gastos_total)}/mês</span></div>
+      <div class="rrow"><span class="rrl">Margem Livre</span><span class="rrv g">R$ ${f(analise.margem)}/mês</span></div>
+      <div class="rdiv"></div>
+      <div class="carteira-wrap c-colors">
+        <div class="carteira-item">
+          <span class="carteira-label">💳 Cartão de crédito</span>
+          <div class="carteira-track"><div class="carteira-fill" style="width:${Math.min(bk.cartao_pct||0,100)}%;background:#f87171;"></div></div>
+          <span class="carteira-pct">${bk.cartao_pct||0}%</span>
+        </div>
+        <div class="carteira-item">
+          <span class="carteira-label">🏠 Contas fixas</span>
+          <div class="carteira-track"><div class="carteira-fill" style="width:${Math.min(bk.contas_pct||0,100)}%;background:#fbbf24;"></div></div>
+          <span class="carteira-pct">${bk.contas_pct||0}%</span>
+        </div>
+        <div class="carteira-item">
+          <span class="carteira-label">📺 Streaming</span>
+          <div class="carteira-track"><div class="carteira-fill" style="width:${Math.min(bk.streaming_pct||0,100)}%;background:#a78bfa;"></div></div>
+          <span class="carteira-pct">${bk.streaming_pct||0}%</span>
+        </div>
+        <div class="carteira-item">
+          <span class="carteira-label">✅ Margem livre</span>
+          <div class="carteira-track"><div class="carteira-fill" style="width:${Math.min(bk.margem_pct||0,100)}%;background:var(--gr);"></div></div>
+          <span class="carteira-pct">${bk.margem_pct||0}%</span>
+        </div>
+      </div>
+    </div>`;
+  document.getElementById('messages').appendChild(gdCard);
+
+  // 4. Cortes de gastos (se houver)
+  const cortes=analise.cortes||[];
+  if(cortes.length){
+    aiMsg(`⚠️ Identifiquei <strong>${cortes.length} área${cortes.length>1?'s':''} onde você pode economizar</strong> para aumentar sua capacidade de investimento:`);
+    cortes.forEach(c=>{
+      const cc=document.createElement('div');
+      cc.className='corte-card';
+      cc.innerHTML=`
+        <div class="corte-head ${c.urgencia||'baixa'}">
+          <span>${c.categoria}</span>
+          <span>Urgência: ${c.urgencia==='alta'?'🔴 Alta':c.urgencia==='media'?'🟡 Média':'🟢 Baixa'}</span>
+        </div>
+        <div class="corte-body">
+          <div class="corte-row"><span>Gasto atual</span><span>R$ ${f(c.atual)}/mês</span></div>
+          <div class="corte-row"><span>Meta ideal</span><span style="color:var(--gr)">R$ ${f(c.ideal)}/mês</span></div>
+          <div class="corte-row"><span>Excesso</span><span style="color:#f87171">R$ ${f(c.excesso)}/mês</span></div>
+          <div class="corte-dica">💡 ${c.dica}</div>
+        </div>`;
+      document.getElementById('messages').appendChild(cc);
+    });
+
+    // Potencial de economia
+    const eco=analise.economia||[];
+    if(eco.length){
+      const ecoBox=document.createElement('div');
+      ecoBox.className='eco-box';
+      ecoBox.innerHTML=`<p>💰 Potencial de economia</p>${eco.map(e=>`<p>• ${e}</p>`).join('')}`;
+      document.getElementById('messages').appendChild(ecoBox);
+    }
+  }
+
+  // 5. Recomendação principal
+  const nomePrincipal=rec.principal_nome||'—';
+  aiMsg(`🏆 Com base no seu perfil <strong>${perfil}</strong> e vínculo <strong>${st.d.vinculo||'—'}</strong>, o investimento ideal para você é o <strong>${nomePrincipal}</strong>. Veja os detalhes:`);
+
+  const prodCard=document.createElement('div');
+  prodCard.className='prod-card';
+  const exs=(principal.exemplo_pratico||[]).map(e=>`<div class="ex-item">📌 ${e}</div>`).join('');
+  const vant=(principal.vantagens||[]).map(v=>`<span class="tag">✓ ${v}</span>`).join('');
+  const desv=(principal.desvantagens||[]).map(d=>`<span class="tag neg">✗ ${d}</span>`).join('');
+  prodCard.innerHTML=`
+    <div class="prod-head">
+      <span>⭐ ${nomePrincipal}</span>
+      <span class="prod-badge">Principal</span>
+    </div>
+    <div class="prod-body">
+      <div class="prod-row"><span class="prl">📊 Tipo</span><span class="prv">${principal.tipo||'—'}</span></div>
+      <div class="prod-row"><span class="prl">📈 Rentabilidade</span><span class="prv g">${principal.rentabilidade||'—'}</span></div>
+      <div class="prod-row"><span class="prl">💧 Liquidez</span><span class="prv">${principal.liquidez||'—'}</span></div>
+      <div class="prod-row"><span class="prl">🎯 Risco</span><span class="prv">${principal.risco||'—'}</span></div>
+      <div class="prod-row"><span class="prl">📋 IR</span><span class="prv">${principal.ir||'—'}</span></div>
+      <div class="prod-row"><span class="prl">💵 Aplic. mínima</span><span class="prv">${principal.aplicacao_minima||'—'}</span></div>
+      <div class="prod-row"><span class="prl">🏦 Onde contratar</span><span class="prv">${principal.onde||'—'}</span></div>
+      <div class="prod-row"><span class="prl">👤 Ideal para</span><span class="prv">${principal.ideal_para||'—'}</span></div>
+      <div class="prod-row"><span class="prl">📅 Projeção 1 ano</span><span class="prv g">+${principal.projecao_1ano||'—'}%</span></div>
+      <div class="prod-row"><span class="prl">📅 Projeção 3 anos</span><span class="prv g">+${principal.projecao_3anos||'—'}%</span></div>
+      ${exs?`<div class="exemplos"><div class="exemplos-tit">Exemplos práticos</div>${exs}</div>`:''}
+      ${vant?`<div><div class="exemplos-tit" style="margin-top:4px">Vantagens</div><div class="tags-row">${vant}</div></div>`:''}
+      ${desv?`<div><div class="exemplos-tit">Desvantagens</div><div class="tags-row">${desv}</div></div>`:''}
+    </div>`;
+  document.getElementById('messages').appendChild(prodCard);
+
+  // 6. Carteira sugerida
+  const carteiraKeys=Object.keys(carteira);
+  if(carteiraKeys.length){
+    const barColors=['var(--gr)','#60b8ff','#fb923c'];
+    aiMsg(`📊 Para o seu perfil, sugerimos <strong>diversificar</strong> o valor investido assim:`);
+    const cwCard=document.createElement('div');
+    cwCard.className='rcard';
+    cwCard.innerHTML=`
+      <div class="rhead"><h3>📂 Distribuição Sugerida da Carteira</h3></div>
+      <div class="rbody">
+        <div class="carteira-wrap">
+          ${carteiraKeys.map((k,i)=>`
+            <div class="carteira-item">
+              <span class="carteira-label">${k}</span>
+              <div class="carteira-track"><div class="carteira-fill" style="width:${carteira[k]}%;background:${barColors[i%3]};"></div></div>
+              <span class="carteira-pct">${carteira[k]}%</span>
+            </div>`).join('')}
+        </div>
+        <div class="rdiv"></div>
+        <div class="rrow"><span class="rrl">💰 Valor disponível/mês</span><span class="rrv g">R$ ${f(analise.margem)}</span></div>
+        <div class="rrow"><span class="rrl">🎯 Meta de investimento</span><span class="rrv g">R$ ${f(analise.meta_investimento)}/mês</span></div>
+        <div class="rrow"><span class="rrl">🤖 Confiança da IA</span><span class="rrv mono">${res.confianca||'—'}% · Acurácia: ${res.modelo_accuracy||'—'}%</span></div>
+      </div>`;
+    document.getElementById('messages').appendChild(cwCard);
+  }
+
+  // 7. Produtos secundários
+  const secs=rec.secundarios||[];
+  if(secs.length){
+    aiMsg(`🔄 Como alternativas complementares ao <strong>${nomePrincipal}</strong>, considere também:`);
+    secs.forEach(s=>{
+      const sc=document.createElement('div');
+      sc.className='prod-card';
+      const sexs=(s.exemplo_pratico||[]).map(e=>`<div class="ex-item">📌 ${e}</div>`).join('');
+      sc.innerHTML=`
+        <div class="prod-head">
+          <span>🔄 ${s.nome||'—'}</span>
+          <span class="prod-badge">Alternativa</span>
+        </div>
+        <div class="prod-body">
+          <div class="prod-row"><span class="prl">📈 Rentabilidade</span><span class="prv g">${s.rentabilidade||'—'}</span></div>
+          <div class="prod-row"><span class="prl">💧 Liquidez</span><span class="prv">${s.liquidez||'—'}</span></div>
+          <div class="prod-row"><span class="prl">🎯 Risco</span><span class="prv">${s.risco||'—'}</span></div>
+          <div class="prod-row"><span class="prl">🏦 Onde contratar</span><span class="prv">${s.onde||'—'}</span></div>
+          ${sexs?`<div class="exemplos"><div class="exemplos-tit">Exemplos práticos</div>${sexs}</div>`:''}
+        </div>`;
+      document.getElementById('messages').appendChild(sc);
+    });
+  }
+
+  // 8. Aviso legal + sidebar
+  setTimeout(()=>{
+    aiMsg('Esta análise foi gerada com IA. Lembre-se de <strong>diversificar</strong> e nunca investir mais do que pode perder.\n\n<em>⚠️ InvestAI é educacional — consulte um assessor certificado (AAI) antes de investir valores significativos.</em>');
+    setTimeout(()=>mostrarFeedback(), 600);
+  }, 500);
+
+  atualizarSidebar(res);
+  scrollDown();
+}
+
+// ── FEEDBACK ─────────────────────────────────────────────────────────────────
+function mostrarFeedback(){
+  st.fb=true;
+  const card=document.createElement('div'); card.className='fb-card'; card.id='fb-card';
+  card.innerHTML=`<p>🎯 A recomendação foi <strong>adequada</strong> para você? Seu feedback re-treina o modelo!</p>
+    <div class="fb-row">
+      <button class="fb ok" onclick="sendFb(true)">✅ Sim, foi precisa</button>
+      <button class="fb no" onclick="mostrarCorrecao()">❌ Quero corrigir</button>
+    </div>`;
+  document.getElementById('messages').appendChild(card);
+  scrollDown();
+}
+
+function mostrarCorrecao(){
+  const c=document.getElementById('fb-card'); if(!c) return;
+  c.innerHTML=`<p>🔧 Qual seria o <strong>perfil correto</strong> para você?</p>
+    <div class="fb-row">
+      <button class="fb" onclick="sendFb(false,'conservador')">🔵 Conservador</button>
+      <button class="fb" onclick="sendFb(false,'moderado')">🟢 Moderado</button>
+      <button class="fb" onclick="sendFb(false,'arrojado')">🟠 Arrojado</button>
+    </div>`;
+}
+
+async function sendFb(ok, corrigido=null){
+  document.getElementById('fb-card')?.remove();
+  const payload={
+    ...st.d,
+    margem:            st.res?.analise?.margem || 0,
+    perfil_previsto:   st.res?.perfil          || '',
+    perfil_correto:    ok? (st.res?.perfil||'') : corrigido,
+    investimento_recomendado: st.res?.recomendacao?.principal_nome || '',
+    investimento_correto: '',
+    feedback_util: ok,
+  };
+  try {
+    const r=await fetch('/api/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+    const d=await r.json();
+    aiMsg(ok
+      ? `🙏 Obrigado pelo feedback positivo! ${d.mensagem}`
+      : `🙏 Correção registrada! ${d.mensagem} O modelo será atualizado nas próximas consultas.`);
+    document.getElementById('mfb').textContent=d.total_feedbacks||'—';
+  } catch {
+    aiMsg('✅ Feedback registrado localmente.');
+  }
+  st.fb=false;
+  setTimeout(()=>aiMsg('Deseja fazer uma <strong>nova consulta</strong>? Clique em "↺ Nova Consulta" no painel lateral.'), 700);
+}
+
+// ── SIDEBAR ───────────────────────────────────────────────────────────────────
+function atualizarSidebar(res){
+  const an=res.analise||{};
+  const bk=an.breakdown||{};
+  const pClass={conservador:'bc',moderado:'bm',arrojado:'ba'}[res.perfil||'']||'bm';
+  document.getElementById('scard').innerHTML=`
+    <div class="srow"><span class="srl">Nome</span><span class="srv">${st.d.nome||'—'}</span></div>
+    <div class="srow"><span class="srl">Idade</span><span class="srv">${st.d.idade||'—'} anos</span></div>
+    <div class="srow"><span class="srl">Renda Total</span><span class="srv">R$ ${f(an.renda_total)}</span></div>
+    <div class="srow"><span class="srl">Gastos</span><span class="srv">R$ ${f(an.gastos_total)}</span></div>
+    <div class="srow"><span class="srl">Margem</span><span class="srv g">R$ ${f(an.margem)}</span></div>
+    <div class="srow"><span class="srl">Vínculo</span><span class="srv">${st.d.vinculo||'—'}</span></div>
+    <span class="badge ${pClass}">${res.perfil||'—'}</span>
+    <div class="pbar-wrap">
+      <div class="pbar-lbl"><span>Comprometimento</span><span>${an.ratio||0}%</span></div>
+      <div class="pbar-track"><div class="pbar-fill" style="width:${Math.min(an.ratio||0,100)}%"></div></div>
+    </div>`;
+  document.getElementById('macc').textContent=(res.modelo_accuracy||'—')+'%';
+}
+
+// ── INPUT HANDLERS ────────────────────────────────────────────────────────────
+function enviar(){
+  const ci=document.getElementById('ci');
+  const v=ci.value.trim(); if(!v) return;
+  ci.value=''; ci.style.height='auto';
+  userMsg(v); proc(v);
+}
+function hk(e){ if(e.key==='Enter'&&!e.shiftKey){ e.preventDefault(); enviar(); } }
+function ar(el){ el.style.height='auto'; el.style.height=Math.min(el.scrollHeight,110)+'px'; }
+
+// ── TEMA ──────────────────────────────────────────────────────────────────────
+function toggleTheme(){
+  const h=document.documentElement;
+  h.dataset.theme=h.dataset.theme==='dark'?'light':'dark';
+  localStorage.setItem('theme',h.dataset.theme);
+}
+
+// ── INFO ──────────────────────────────────────────────────────────────────────
+function showInfo(){
+  aiMsg(`<strong>Sobre o InvestAI v2</strong><br><br>
+    🤖 <strong>Algoritmo:</strong> Gradient Boosting Classifier (Scikit-Learn)<br>
+    📊 <strong>Dataset:</strong> 40 perfis fictícios de investidores brasileiros<br>
+    🔄 <strong>Auto-aprendizado:</strong> Re-treina com feedbacks dos usuários<br>
+    📈 <strong>Produtos:</strong> Tesouro Selic, LCI/LCA, CDB, Tesouro IPCA+, Fundos, FIIs, Ações+ETFs<br>
+    🏦 <strong>Categorias:</strong> Conservador / Moderado / Arrojado × CLT / PJ<br><br>
+    <em>⚠️ Projeto educacional — não substitui consultoria financeira profissional.</em>`);
+}
+
+// ── REINICIAR ─────────────────────────────────────────────────────────────────
+function reiniciarChat(){
+  st={e:0,d:{},res:null,fb:false};
+  document.getElementById('messages').innerHTML='';
+  document.getElementById('scard').innerHTML='<div style="font-size:12px;color:var(--tm);text-align:center;padding:6px 0;">Inicie a conversa para gerar o perfil</div>';
+  iniciarFluxo();
+}
+
+// ── RESIZABLE / DRAGGABLE ─────────────────────────────────────────────────────
+(function(){
+  // Resize chat height via handle no canto inferior direito
+  const handle=document.getElementById('resize-handle');
+  const chatArea=document.getElementById('chat-area');
+  let resizing=false, startY=0, startH=0;
+
+  handle.addEventListener('mousedown',e=>{
+    resizing=true;
+    startY=e.clientY;
+    startH=chatArea.offsetHeight;
+    document.body.style.userSelect='none';
+    e.preventDefault();
+  });
+  document.addEventListener('mousemove',e=>{
+    if(!resizing) return;
+    const dy=e.clientY-startY;
+    const newH=Math.max(200, startH+dy);
+    chatArea.style.height=newH+'px';
+    chatArea.style.flex='none';
+  });
+  document.addEventListener('mouseup',()=>{
+    if(resizing){ resizing=false; document.body.style.userSelect=''; }
+  });
+
+  // Draggable: arrastar pela header para mover o painel no futuro
+  // (a ação principal é o resize já implementado)
+})();
+
+// ── STATUS + BOOT ─────────────────────────────────────────────────────────────
+async function carregarStatus(){
+  try{
+    const r=await fetch('/api/status');
+    const d=await r.json();
+    document.getElementById('status-text').textContent=d.modelo_ok?'IA Ativa':'Carregando IA…';
+    document.getElementById('macc').textContent=d.modelo_ok? d.acuracia+'%':'—';
+    document.getElementById('mfb').textContent=d.total_feedbacks;
+  } catch { document.getElementById('status-text').textContent='IA Ativa'; }
+}
+
+function iniciarFluxo(){
+  document.getElementById('ci').disabled=false;
+  document.getElementById('sb').disabled=false;
+  fazerPergunta(0);
+}
+
+const saved=localStorage.getItem('theme');
+if(saved) document.documentElement.dataset.theme=saved;
+
+window.addEventListener('DOMContentLoaded',async()=>{
+  await carregarStatus();
+  setTimeout(iniciarFluxo, 700);
+});
+</script>
+</body>
+</html>
